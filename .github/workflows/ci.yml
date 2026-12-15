@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generated tokens are up to date
+        run: node scripts/build-tokens.mjs --check
+      - name: Smoke test every element in headless Chrome
+        run: node scripts/smoke.mjs
+
+  compose:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: compose
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build library and catalog
+        run: ./gradlew --no-daemon :dither:assembleRelease :catalog:assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dither-catalog-apk
+          path: compose/catalog/build/outputs/apk/debug/*.apk
+          retention-days: 14

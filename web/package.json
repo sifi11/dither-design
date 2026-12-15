@@ -1,0 +1,20 @@
+{
+  "name": "@dither-design/web",
+  "version": "0.1.0",
+  "description": "Dither design system for the web: CSS tokens and framework-free Web Components with Bayer-dithered effects and expressive shapes.",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./dither.css": "./src/dither.css",
+    "./tokens.css": "./src/tokens.css",
+    "./tokens.js": "./src/tokens.js",
+    "./core/*": "./src/core/*",
+    "./components/*": "./src/components/*"
+  },
+  "files": ["src"],
+  "sideEffects": ["./src/index.js", "./src/components/*.js", "*.css"],
+  "keywords": ["design-system", "web-components", "dither", "bayer", "pixel", "material"],
+  "license": "MIT"
+}

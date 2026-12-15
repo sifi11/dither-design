@@ -1,0 +1,10 @@
+node_modules/
+_site/
+.DS_Store
+# Android / Gradle
+compose/.gradle/
+compose/**/build/
+compose/local.properties
+compose/.idea/
+*.iml
+.kotlin/

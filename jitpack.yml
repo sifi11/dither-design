@@ -1,0 +1,5 @@
+# JitPack builds the Compose library from compose/: com.github.sifi11:dither-design:<tag>
+jdk:
+  - openjdk17
+install:
+  - cd compose && ./gradlew :dither:publishReleasePublicationToMavenLocal -PVERSION=$VERSION

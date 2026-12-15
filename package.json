@@ -1,0 +1,16 @@
+{
+  "name": "dither-design",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Dither: a pixel-expressive design system. Tokens, Web Components and Jetpack Compose.",
+  "type": "module",
+  "workspaces": ["web"],
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "tokens:check": "node scripts/build-tokens.mjs --check",
+    "dev": "node scripts/serve.mjs",
+    "build:site": "node scripts/build-site.mjs",
+    "test": "node scripts/build-tokens.mjs --check && node scripts/smoke.mjs"
+  },
+  "license": "MIT"
+}

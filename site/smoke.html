@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dither smoke test</title>
+<link rel="stylesheet" href="../web/src/dither.css">
+</head>
+<body>
+<pre id="result">SMOKE:PENDING</pre>
+<script>
+  window.__errors = [];
+  addEventListener('error', (e) => __errors.push(String(e.message)));
+  addEventListener('unhandledrejection', (e) => __errors.push(String(e.reason)));
+</script>
+<script type="module">
+  const out = document.getElementById('result');
+  try {
+    const lib = await import('../web/src/index.js');
+    const tags = [
+      ['dt-button', { icon: 'add' }, 'Save'], ['dt-button', { variant: 'tonal', loading: '' }, 'Wait'],
+      ['dt-icon-button', { icon: 'favorite', label: 'Like', toggle: '' }], ['dt-chip', {}, 'Filter'],
+      ['dt-switch', { checked: '' }], ['dt-checkbox', {}], ['dt-segmented', { items: 'A, B, C', value: '1' }],
+      ['dt-text-field', { placeholder: 'Search', value: 'x' }], ['dt-progress', { value: '0.5' }], ['dt-progress', { indeterminate: '' }],
+      ['dt-skeleton', { style: 'width:100px;height:12px' }], ['dt-loading', {}], ['dt-slider', { value: '0.4', buffered: '0.7', wave: '' }],
+      ['dt-illustration', { kind: 'search' }], ['dt-reveal', { auto: '' }, 'hi'], ['dt-backdrop', { seed: 'x', style: 'width:200px;height:100px', drifting: '' }],
+      ['dt-scroll-area', { style: 'height:40px' }, '<div style="height:200px">x</div>'], ['dt-texture', { style: 'width:20px;height:20px' }],
+      ['dt-fade', {}], ['dt-shape', { name: 'sunny', spin: '4' }], ['dt-equalizer', { playing: '' }],
+      ['dt-section-header', { label: 'Recent', count: '4', action: 'See all' }], ['dt-artwork', {}],
+      ['dt-list-item', { headline: 'Track', supporting: 'Artist', meta: '3:12', interactive: '' }],
+      ['dt-empty-state', { kind: 'inbox', headline: 'Nothing', body: 'Here', action: 'Go' }],
+      ['dt-dialog', { headline: 'Delete?' }, 'Body'], ['dt-sheet', {}, 'Sheet'],
+      ['dt-menu', {}, '<dt-menu-item icon="edit">Rename</dt-menu-item>'],
+      ['dt-nav', { value: '1' }, '<dt-nav-item icon="home" label="Home"></dt-nav-item><dt-nav-item icon="search" label="Search"></dt-nav-item>'],
+    ];
+    const problems = [];
+    for (const [tag, attrs, html] of tags) {
+      const el = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      if (html) el.innerHTML = html;
+      document.body.append(el);
+      if (!customElements.get(tag)) problems.push(`${tag} not defined`);
+    }
+    // Exercise interactions and themes.
+    document.querySelector('dt-dialog').show();
+    document.querySelector('dt-sheet').show();
+    document.querySelector('dt-menu').openAt(document.querySelector('dt-button'));
+    document.querySelector('dt-nav').value = 0;
+    document.querySelector('dt-chip').shadowRoot.querySelector('button').click();
+    lib.toast('Saved', { action: 'Undo' });
+    for (const palette of ['slate', 'graphite', 'moss', 'dune', 'plum', 'harbor'])
+      for (const mode of ['light', 'dark', 'black']) lib.setTheme({ palette, mode });
+    lib.setTheme({ dither: false });
+    lib.setTheme({ dither: 1 });
+    for (const name of lib.shapes.SHAPE_NAMES) {
+      const p = lib.shapes.points(name);
+      if (p.some((v) => !Number.isFinite(v) || v < -0.001 || v > 1.001)) problems.push(`shape ${name} out of bounds`);
+    }
+    await new Promise((r) => setTimeout(r, 1500));
+    for (const el of document.querySelectorAll('body > *:not(script):not(pre)')) {
+      if (el.shadowRoot && !el.shadowRoot.innerHTML.trim()) problems.push(`${el.localName} rendered nothing`);
+    }
+    const all = [...problems, ...window.__errors];
+    out.textContent = all.length ? 'SMOKE:FAIL\n' + all.join('\n') : 'SMOKE:PASS';
+  } catch (e) {
+    out.textContent = 'SMOKE:FAIL\n' + (e.stack || e);
+  }
+</script>
+</body>
+</html>

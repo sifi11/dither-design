@@ -1,0 +1,61 @@
+/*
+ * Dither — document-level styles: tokens, base, type and surface utilities.
+ * Components style themselves inside their shadow roots; this file gives the page around them the
+ * same voice. Load Geist, Geist Mono and (optionally) Material Symbols Rounded yourself; see README.
+ */
+@import url('./tokens.css');
+
+[data-dither='off'] { --dt-dither: 0; }
+/* A scoped theme brings its own text colour (inherited colour would come from outside it). */
+[data-palette], [data-mode] { color: var(--dt-text); }
+
+html { background: var(--dt-bg); color: var(--dt-text); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: var(--dt-type-body); letter-spacing: var(--dt-type-body-tracking); -webkit-font-smoothing: antialiased; font-feature-settings: 'ss01'; }
+::selection { background: var(--dt-accent-wash); color: var(--dt-text); }
+:focus-visible { outline: 2px solid var(--dt-accent); outline-offset: 2px; }
+
+/* Type. Numbers belong in mono, with tabular figures. */
+.dt-display     { font: var(--dt-type-display);     letter-spacing: var(--dt-type-display-tracking); }
+.dt-headline    { font: var(--dt-type-headline);    letter-spacing: var(--dt-type-headline-tracking); }
+.dt-title       { font: var(--dt-type-title);       letter-spacing: var(--dt-type-title-tracking); }
+.dt-body        { font: var(--dt-type-body);        letter-spacing: var(--dt-type-body-tracking); }
+.dt-body-strong { font: var(--dt-type-body-strong); letter-spacing: var(--dt-type-body-strong-tracking); }
+.dt-small       { font: var(--dt-type-small);       letter-spacing: var(--dt-type-small-tracking); }
+.dt-button-text { font: var(--dt-type-button);      letter-spacing: var(--dt-type-button-tracking); }
+.dt-overline    { font: var(--dt-type-overline);    letter-spacing: var(--dt-type-overline-tracking); text-transform: uppercase; color: var(--dt-text-tertiary); }
+.dt-mono        { font: var(--dt-type-mono);        letter-spacing: var(--dt-type-mono-tracking); font-variant-numeric: tabular-nums; }
+.dt-mono-small  { font: var(--dt-type-mono-small);  letter-spacing: var(--dt-type-mono-small-tracking); font-variant-numeric: tabular-nums; }
+.dt-mono-large  { font: var(--dt-type-mono-large);  letter-spacing: var(--dt-type-mono-large-tracking); font-variant-numeric: tabular-nums; }
+.dt-secondary   { color: var(--dt-text-secondary); }
+.dt-tertiary    { color: var(--dt-text-tertiary); }
+.dt-accent      { color: var(--dt-accent); }
+
+/* Surfaces: depth from one-step tone changes and 1px hairlines. Never shadows, never gradients. */
+.dt-bg      { background: var(--dt-bg); }
+.dt-surface { background: var(--dt-surface); }
+.dt-raised  { background: var(--dt-raised); }
+.dt-high    { background: var(--dt-high); }
+.dt-card {
+  background: var(--dt-raised);
+  border-radius: var(--dt-radius-l);
+  box-shadow: inset 0 0 0 1px var(--dt-hairline);
+}
+.dt-card[data-outlined] { box-shadow: inset 0 0 0 1px var(--dt-hairline-strong); }
+.dt-hairline { height: 1px; border: 0; margin: 0; background: var(--dt-hairline); }
+@media (min-resolution: 2dppx) { .dt-hairline { height: 0.5px; } }
+.dt-count {
+  display: inline-block; padding: 2px 8px; border-radius: 99px;
+  font: var(--dt-type-mono-small); letter-spacing: var(--dt-type-mono-small-tracking);
+  color: var(--dt-accent); background: var(--dt-accent-wash);
+}
+
+/* Material Symbols Rounded in the page (components handle their own). */
+.dt-icon {
+  font-family: 'Material Symbols Rounded'; font-weight: normal; font-style: normal; font-size: 20px; line-height: 1;
+  display: inline-block; white-space: nowrap; letter-spacing: normal; text-transform: none; direction: ltr;
+  font-feature-settings: 'liga'; -webkit-font-smoothing: antialiased; vertical-align: middle; user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
