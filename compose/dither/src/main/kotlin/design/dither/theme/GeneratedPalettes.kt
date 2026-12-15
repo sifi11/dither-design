@@ -3,7 +3,7 @@ package design.dither.theme
 
 import androidx.compose.ui.graphics.Color
 
-/** The built-in palettes. Each has a light and a dark variant; [DitherColors.blackened] makes the third. */
+/** The built-in palettes. Each has a light and a dark variant; [DitherColors.blackened], [DitherColors.whitened] and [DitherColors.softened] derive the other modes. */
 enum class DitherPalette { SLATE, GRAPHITE, MOSS, DUNE, PLUM, HARBOR }
 
 val DarkSlate: DitherColors = DitherColors(

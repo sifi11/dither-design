@@ -42,7 +42,7 @@ const { tokens, setTheme, onThemeChange, color, toast, shapes, bayer } = lib;
 // 2. Theme controls, remembered between visits.
 const saved = JSON.parse(localStorage.getItem('dither-theme') || '{}');
 const state = { palette: 'slate', mode: 'system', dither: 1, ...saved };
-const MODES = ['system', 'light', 'dark', 'black'];
+const MODES = ['system', 'light', 'soft', 'white', 'dark', 'black'];
 const modeCtl = document.getElementById('mode');
 const ditherBtn = document.getElementById('dither-btn');
 const intensity = document.getElementById('intensity');
@@ -109,9 +109,9 @@ function paintRoles() {
   roles.innerHTML = Object.keys(ROLE_NOTES)
     .map((r) => `<div class="role"><i style="background:var(--dt-${kebab(r)})"></i><div><b>${r}</b><span>${color(root, r).toUpperCase()} · ${ROLE_NOTES[r]}</span></div></div>`)
     .join('');
-  // Cards preview each palette in the page's current light/dark.
+  // Cards preview each palette in the page's current mode.
   const dark = getComputedStyle(root).colorScheme.includes('dark');
-  const mode = state.mode === 'black' ? 'black' : dark ? 'dark' : 'light';
+  const mode = state.mode !== 'system' ? state.mode : dark ? 'dark' : 'light';
   document.querySelectorAll('.palette').forEach((p) => {
     p.dataset.mode = mode;
     p.querySelector('[data-hex]').textContent = tokens.palettes[p.dataset.name][mode].accent;

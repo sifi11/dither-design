@@ -49,6 +49,38 @@ export const tokens = {
         "accentWash": "#18222D",
         "danger": "#D99A92",
         "positive": "#9DC2B0"
+      },
+      "white": {
+        "bg": "#FFFFFF",
+        "surface": "#F9FAFB",
+        "raised": "#F1F3F6",
+        "high": "#E6EAEF",
+        "hairline": "#DAE0E7",
+        "hairlineStrong": "#C2CBD6",
+        "text": "#12171E",
+        "textSecondary": "#495466",
+        "textTertiary": "#6F7A8A",
+        "accent": "#39546E",
+        "onAccent": "#FFFFFF",
+        "accentWash": "#E1E8F0",
+        "danger": "#A2483D",
+        "positive": "#3C6E57"
+      },
+      "soft": {
+        "bg": "#E6EAEF",
+        "surface": "#F1F3F6",
+        "raised": "#F9FAFB",
+        "high": "#DAE0E7",
+        "hairline": "#C2CBD6",
+        "hairlineStrong": "#A1ABB8",
+        "text": "#12171E",
+        "textSecondary": "#495466",
+        "textTertiary": "#5C6778",
+        "accent": "#39546E",
+        "onAccent": "#F6F8FA",
+        "accentWash": "#CDD6E0",
+        "danger": "#A2483D",
+        "positive": "#3C6E57"
       }
     },
     "graphite": {
@@ -99,6 +131,38 @@ export const tokens = {
         "accentWash": "#1E1E21",
         "danger": "#D99A92",
         "positive": "#9DC2B0"
+      },
+      "white": {
+        "bg": "#FFFFFF",
+        "surface": "#FAFAFA",
+        "raised": "#F2F2F3",
+        "high": "#E7E7E9",
+        "hairline": "#DCDCDF",
+        "hairlineStrong": "#C6C6CB",
+        "text": "#161618",
+        "textSecondary": "#4B4B52",
+        "textTertiary": "#76767D",
+        "accent": "#3A3A40",
+        "onAccent": "#FFFFFF",
+        "accentWash": "#E6E6E9",
+        "danger": "#A2483D",
+        "positive": "#3C6E57"
+      },
+      "soft": {
+        "bg": "#E7E7E9",
+        "surface": "#F2F2F3",
+        "raised": "#FAFAFA",
+        "high": "#DCDCDF",
+        "hairline": "#C6C6CB",
+        "hairlineStrong": "#A6A6AC",
+        "text": "#161618",
+        "textSecondary": "#4B4B52",
+        "textTertiary": "#616168",
+        "accent": "#3A3A40",
+        "onAccent": "#F7F7F8",
+        "accentWash": "#D1D1D5",
+        "danger": "#A2483D",
+        "positive": "#3C6E57"
       }
     },
     "moss": {
@@ -149,6 +213,38 @@ export const tokens = {
         "accentWash": "#172219",
         "danger": "#D99A92",
         "positive": "#C4CF9E"
+      },
+      "white": {
+        "bg": "#FFFFFF",
+        "surface": "#F8FAF8",
+        "raised": "#F0F4F1",
+        "high": "#E3EAE5",
+        "hairline": "#D7E0DA",
+        "hairlineStrong": "#BECBC2",
+        "text": "#111814",
+        "textSecondary": "#46554B",
+        "textTertiary": "#6C7A71",
+        "accent": "#3B5E48",
+        "onAccent": "#FFFFFF",
+        "accentWash": "#DFEAE2",
+        "danger": "#A2483D",
+        "positive": "#5A6B2E"
+      },
+      "soft": {
+        "bg": "#E3EAE5",
+        "surface": "#F0F4F1",
+        "raised": "#F8FAF8",
+        "high": "#D7E0DA",
+        "hairline": "#BECBC2",
+        "hairlineStrong": "#9DABA2",
+        "text": "#111814",
+        "textSecondary": "#46554B",
+        "textTertiary": "#59685E",
+        "accent": "#3B5E48",
+        "onAccent": "#F5F8F6",
+        "accentWash": "#CBD9D0",
+        "danger": "#A2483D",
+        "positive": "#5A6B2E"
       }
     },
     "dune": {
@@ -199,6 +295,38 @@ export const tokens = {
         "accentWash": "#241D16",
         "danger": "#E0998C",
         "positive": "#A9C29D"
+      },
+      "white": {
+        "bg": "#FFFFFF",
+        "surface": "#FBF9F6",
+        "raised": "#F5F2EE",
+        "high": "#ECE6DF",
+        "hairline": "#E1D9D0",
+        "hairlineStrong": "#CDC2B5",
+        "text": "#1C1712",
+        "textSecondary": "#574C40",
+        "textTertiary": "#7F7366",
+        "accent": "#7A5532",
+        "onAccent": "#FFFFFF",
+        "accentWash": "#EFE4D8",
+        "danger": "#A2483D",
+        "positive": "#4A6B3C"
+      },
+      "soft": {
+        "bg": "#ECE6DF",
+        "surface": "#F5F2EE",
+        "raised": "#FBF9F6",
+        "high": "#E1D9D0",
+        "hairline": "#CDC2B5",
+        "hairlineStrong": "#AEA295",
+        "text": "#1C1712",
+        "textSecondary": "#574C40",
+        "textTertiary": "#6B6053",
+        "accent": "#7A5532",
+        "onAccent": "#FAF7F3",
+        "accentWash": "#E1D3C4",
+        "danger": "#A2483D",
+        "positive": "#4A6B3C"
       }
     },
     "plum": {
@@ -249,6 +377,38 @@ export const tokens = {
         "accentWash": "#201A2A",
         "danger": "#DE9A9F",
         "positive": "#9DC2B0"
+      },
+      "white": {
+        "bg": "#FFFFFF",
+        "surface": "#FAF9FC",
+        "raised": "#F3F1F6",
+        "high": "#E8E4EE",
+        "hairline": "#DDD8E5",
+        "hairlineStrong": "#C7C0D3",
+        "text": "#17131D",
+        "textSecondary": "#4E4759",
+        "textTertiary": "#766E83",
+        "accent": "#5A4677",
+        "onAccent": "#FFFFFF",
+        "accentWash": "#E8E1F1",
+        "danger": "#A2483D",
+        "positive": "#3C6E57"
+      },
+      "soft": {
+        "bg": "#E8E4EE",
+        "surface": "#F3F1F6",
+        "raised": "#FAF9FC",
+        "high": "#DDD8E5",
+        "hairline": "#C7C0D3",
+        "hairlineStrong": "#A79FB3",
+        "text": "#17131D",
+        "textSecondary": "#4E4759",
+        "textTertiary": "#625B6E",
+        "accent": "#5A4677",
+        "onAccent": "#F8F6FA",
+        "accentWash": "#D7CEE2",
+        "danger": "#A2483D",
+        "positive": "#3C6E57"
       }
     },
     "harbor": {
@@ -299,6 +459,38 @@ export const tokens = {
         "accentWash": "#142225",
         "danger": "#D99A92",
         "positive": "#B4C99A"
+      },
+      "white": {
+        "bg": "#FFFFFF",
+        "surface": "#F8FBFB",
+        "raised": "#EEF4F4",
+        "high": "#E0E9EA",
+        "hairline": "#D3DFE0",
+        "hairlineStrong": "#B9CACC",
+        "text": "#0F181A",
+        "textSecondary": "#435659",
+        "textTertiary": "#697C7F",
+        "accent": "#2E5F64",
+        "onAccent": "#FFFFFF",
+        "accentWash": "#DAE9EA",
+        "danger": "#A2483D",
+        "positive": "#4A6B3C"
+      },
+      "soft": {
+        "bg": "#E0E9EA",
+        "surface": "#EEF4F4",
+        "raised": "#F8FBFB",
+        "high": "#D3DFE0",
+        "hairline": "#B9CACC",
+        "hairlineStrong": "#99ABAD",
+        "text": "#0F181A",
+        "textSecondary": "#435659",
+        "textTertiary": "#56696C",
+        "accent": "#2E5F64",
+        "onAccent": "#F4F9F9",
+        "accentWash": "#C5D8DA",
+        "danger": "#A2483D",
+        "positive": "#4A6B3C"
       }
     }
   },

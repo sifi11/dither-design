@@ -21,6 +21,35 @@ function blackened(dark) {
   return { ...dark, bg: '#000000', surface: dark.bg, raised: dark.surface, high: dark.raised, onAccent: '#000000' };
 }
 
+/** '#rrggbb' at `t` of the way from `a` to `b`, in sRGB. */
+function mix(a, b, t) {
+  const ch = (hex, i) => parseInt(hex.slice(i, i + 2), 16);
+  return '#' + [1, 3, 5].map((i) => Math.round(ch(a, i) + (ch(b, i) - ch(a, i)) * t).toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+
+/** The light variant on pure white: with nothing lighter than bg, surfaces step down in tone instead of up. */
+function whitened(light) {
+  return { ...light, bg: '#FFFFFF', surface: light.surface, raised: light.bg, high: light.high, onAccent: '#FFFFFF' };
+}
+
+/** The light variant dimmed for low glare: every surface steps down one level, and lines and meta text firm up to match. */
+function softened(light) {
+  return {
+    ...light,
+    bg: light.high,
+    surface: light.bg,
+    raised: light.surface,
+    high: light.hairline,
+    hairline: light.hairlineStrong,
+    hairlineStrong: mix(light.hairlineStrong, light.textTertiary, 0.4),
+    textTertiary: mix(light.textTertiary, light.textSecondary, 0.5),
+    accentWash: mix(light.accentWash, light.accent, 0.12),
+  };
+}
+
+/** Every mode of a palette. `light` and `dark` are authored in the tokens; the rest derive from them. */
+const modesOf = ({ light, dark }) => ({ light, dark, black: blackened(dark), white: whitened(light), soft: softened(light) });
+
 /**
  * A damped spring (unit mass, from 0 to 1) sampled into a CSS linear() easing. Returns the easing
  * and the time it takes to settle within 0.1%, which becomes the transition duration.
@@ -89,12 +118,15 @@ function buildCss() {
   out.push('}', '');
 
   // Colours: light by default, dark when the system says so (unless forced light), forced modes on top.
-  for (const [p, v] of Object.entries(palettes)) {
+  for (const [p, authored] of Object.entries(palettes)) {
+    const v = modesOf(authored);
     out.push(`/* ${pascal(p)} */`);
     out.push(`${sel(p)} {\n  color-scheme: light;\n${cssVars(v.light)}\n}`);
     out.push(`@media (prefers-color-scheme: dark) {\n${sel(p, ':not([data-mode="light"])').replace(/^/gm, '  ')} {\n    color-scheme: dark;\n${cssVars(v.dark, '    ')}\n  }\n}`);
     out.push(`${sel(p, '[data-mode="dark"]')} {\n  color-scheme: dark;\n${cssVars(v.dark)}\n}`);
-    out.push(`${sel(p, '[data-mode="black"]')} {\n  color-scheme: dark;\n${cssVars(blackened(v.dark))}\n}`);
+    out.push(`${sel(p, '[data-mode="black"]')} {\n  color-scheme: dark;\n${cssVars(v.black)}\n}`);
+    out.push(`${sel(p, '[data-mode="white"]')} {\n  color-scheme: light;\n${cssVars(v.white)}\n}`);
+    out.push(`${sel(p, '[data-mode="soft"]')} {\n  color-scheme: light;\n${cssVars(v.soft)}\n}`);
     out.push('');
   }
   return out.join('\n');
@@ -105,7 +137,7 @@ function buildJs() {
     Object.entries(tokens.motion.springs).map(([k, s]) => [k, { dampingRatio: s.dampingRatio, stiffness: s.stiffness, ...springEasing(s) }]),
   );
   const data = {
-    palettes: Object.fromEntries(Object.entries(palettes).map(([p, v]) => [p, { light: v.light, dark: v.dark, black: blackened(v.dark) }])),
+    palettes: Object.fromEntries(Object.entries(palettes).map(([p, v]) => [p, modesOf(v)])),
     radius: tokens.radius,
     springs,
     durations: tokens.motion.durations,
@@ -122,7 +154,7 @@ const ktColor = (hex) => `Color(0xFF${hex.slice(1).toUpperCase()})`;
 
 function buildKotlinPalettes() {
   const out = [`// ${HEADER}`, `package ${PKG}`, '', 'import androidx.compose.ui.graphics.Color', ''];
-  out.push('/** The built-in palettes. Each has a light and a dark variant; [DitherColors.blackened] makes the third. */');
+  out.push('/** The built-in palettes. Each has a light and a dark variant; [DitherColors.blackened], [DitherColors.whitened] and [DitherColors.softened] derive the other modes. */');
   out.push('enum class DitherPalette { ' + Object.keys(palettes).map((p) => p.toUpperCase()).join(', ') + ' }', '');
   for (const [p, v] of Object.entries(palettes)) {
     for (const mode of ['dark', 'light']) {

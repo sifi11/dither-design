@@ -24,7 +24,7 @@ Dither is the visual language of [Listen](https://github.com/Ember2819/yt-listen
 
 | | |
 |---|---|
-| **Flat and quiet** | Six palettes (Slate, Graphite, Moss, Dune, Plum, Harbor) × light, dark and true-black modes. Depth is one surface step plus a 1px hairline. One desaturated accent per view. |
+| **Flat and quiet** | Six palettes (Slate, Graphite, Moss, Dune, Plum, Harbor) × five modes: light, soft (low glare), white, dark and true black. Depth is one surface step plus a 1px hairline. One desaturated accent per view. |
 | **The pixel layer** | Every fade, skeleton, progress edge, reveal, backdrop and illustration is thresholded against the same 8×8 Bayer matrix, drawn in whole cells snapped to device pixels so it stays crisp. One intensity setting scales it all; at 0 each effect falls back to a flat equivalent. |
 | **Expressive shapes** | Cookies, clovers, bursts and soft polygons normalized to the unit square, so any two can morph into each other. Round controls square off under the finger; the loader morphs through the set. |
 | **Spring motion** | Six named springs (snappy, gentle, sheet, bouncy, springy, press). The web build samples them into CSS `linear()` easings, so both platforms move the same. Reduced motion stills everything. |
@@ -74,7 +74,7 @@ setTheme({ palette: 'dune', mode: 'black', dither: 0.5 });   // dither: 0..1 or 
 toast('Saved to library', { action: 'Undo', onAction: undo });
 ```
 
-Palette and mode can be scoped to any element (`<div data-palette="plum" data-mode="light">`), and `data-dither="off"` turns the pixel layer off beneath an element.
+`mode` is `system`, `light`, `soft`, `white`, `dark` or `black`. Palette and mode can be scoped to any element (`<div data-palette="plum" data-mode="light">`), and `data-dither="off"` turns the pixel layer off beneath an element.
 
 **Elements:** `dt-button` · `dt-icon-button` · `dt-chip` · `dt-segmented` · `dt-switch` · `dt-checkbox` · `dt-text-field` · `dt-progress` · `dt-skeleton` · `dt-loading` · `dt-slider` · `dt-section-header` · `dt-list-item` · `dt-artwork` · `dt-equalizer` · `dt-nav` · `dt-dialog` · `dt-sheet` · `dt-menu` · `toast()` · `dt-empty-state` · `dt-illustration` · `dt-backdrop` · `dt-reveal` · `dt-scroll-area` · `dt-fade` · `dt-texture` · `dt-shape`
 

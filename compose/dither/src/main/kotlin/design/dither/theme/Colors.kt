@@ -42,7 +42,34 @@ fun DitherColors.blackened(): DitherColors = copy(
     onAccent = Color.Black,
 )
 
-enum class ThemeMode { SYSTEM, LIGHT, DARK, BLACK }
+/** Light on pure white: with nothing lighter than [bg], surfaces step down in tone instead of up. */
+fun DitherColors.whitened(): DitherColors = copy(
+    bg = Color.White,
+    raised = bg,
+    onAccent = Color.White,
+)
+
+/** Light dimmed for low glare: every surface steps down one level, and lines and meta text firm up to match. */
+fun DitherColors.softened(): DitherColors = copy(
+    bg = high,
+    surface = bg,
+    raised = surface,
+    high = hairline,
+    hairline = hairlineStrong,
+    hairlineStrong = mix(hairlineStrong, textTertiary, 0.4f),
+    textTertiary = mix(textTertiary, textSecondary, 0.5f),
+    accentWash = mix(accentWash, accent, 0.12f),
+)
+
+/** Plain sRGB mix, as scripts/build-tokens.mjs does it; Compose's own lerp goes through Oklab. */
+private fun mix(a: Color, b: Color, t: Float): Color = Color(
+    red = a.red + (b.red - a.red) * t,
+    green = a.green + (b.green - a.green) * t,
+    blue = a.blue + (b.blue - a.blue) * t,
+)
+
+/** WHITE and SOFT are light modes, BLACK a dark one. New modes go last, so stored ordinals keep their meaning. */
+enum class ThemeMode { SYSTEM, LIGHT, DARK, BLACK, WHITE, SOFT }
 
 /** Display name of a palette, e.g. "Moss". */
 val DitherPalette.label: String
@@ -54,4 +81,6 @@ fun ditherColors(palette: DitherPalette, mode: ThemeMode, systemDark: Boolean): 
     ThemeMode.LIGHT -> palette.variant(false)
     ThemeMode.DARK -> palette.variant(true)
     ThemeMode.BLACK -> palette.variant(true).blackened()
+    ThemeMode.WHITE -> palette.variant(false).whitened()
+    ThemeMode.SOFT -> palette.variant(false).softened()
 }

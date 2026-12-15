@@ -87,12 +87,22 @@ class CatalogActivity : ComponentActivity() {
     }
 }
 
+/** The modes in the order the picker shows them: light ones together, then dark ones. */
+private val Modes = listOf(
+    "System" to ThemeMode.SYSTEM,
+    "Light" to ThemeMode.LIGHT,
+    "Soft" to ThemeMode.SOFT,
+    "White" to ThemeMode.WHITE,
+    "Dark" to ThemeMode.DARK,
+    "Black" to ThemeMode.BLACK,
+)
+
 @Composable
 fun Catalog() {
     var palette by remember { mutableStateOf(DitherPalette.SLATE) }
     var mode by remember { mutableIntStateOf(0) }
     var dither by remember { mutableStateOf(true) }
-    DitherTheme(palette = palette, mode = ThemeMode.entries[mode], ditherIntensity = if (dither) 1f else 0f) {
+    DitherTheme(palette = palette, mode = Modes[mode].second, ditherIntensity = if (dither) 1f else 0f) {
         val toasts = remember { ToastState() }
         var tab by remember { mutableIntStateOf(0) }
         var dialog by remember { mutableStateOf(false) }
@@ -130,7 +140,7 @@ fun Catalog() {
                         DitherPalette.entries.forEach { p -> DitherChip(p.label, palette == p, { palette = p }) }
                     }
                 }
-                item { SegmentedTabs(listOf("System", "Light", "Dark", "Black"), mode, { mode = it }) }
+                item { SegmentedTabs(Modes.map { it.first }, mode, { mode = it }) }
                 item {
                     ListRow("Dithering", supporting = "The pixel layer", onClick = { dither = !dither }, trailing = { DitherSwitch(dither, null) })
                 }
