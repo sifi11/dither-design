@@ -17,17 +17,27 @@
 <body>
 
 <header class="bar">
-  <dt-icon-button class="menu-btn" icon="menu" label="Menu" data-action="rail"></dt-icon-button>
+  <dt-icon-button class="menu-btn" icon="menu" label="Menu" data-action="rail" id="rail-btn"></dt-icon-button>
   <a class="brand" href="#top"><dt-shape name="cookie9" size="22" spin="20"></dt-shape>Dither <span class="ver">v0.1</span></a>
   <span class="spacer"></span>
   <div class="controls">
     <dt-segmented class="wide" id="mode" items="System, Light, Soft, White, Dark, Black" value="0"></dt-segmented>
+    <dt-icon-button class="narrow" id="mode-btn" icon="contrast" label="Mode"></dt-icon-button>
     <dt-icon-button id="palette-btn" icon="palette" label="Palette"></dt-icon-button>
     <dt-icon-button id="dither-btn" icon="grain" label="Dithering" toggle selected></dt-icon-button>
-    <dt-icon-button icon="code" label="Source on GitHub" data-href="https://github.com/sifi11/dither-design"></dt-icon-button>
+    <dt-icon-button class="source" icon="code" label="Source on GitHub" data-href="https://github.com/sifi11/dither-design"></dt-icon-button>
   </div>
   <dt-fade edge="top" length="18"></dt-fade>
 </header>
+
+<dt-menu id="mode-menu">
+  <dt-menu-item value="system" icon="contrast">System</dt-menu-item>
+  <dt-menu-item value="light" icon="light_mode">Light</dt-menu-item>
+  <dt-menu-item value="soft" icon="wb_twilight">Soft</dt-menu-item>
+  <dt-menu-item value="white" icon="brightness_high">White</dt-menu-item>
+  <dt-menu-item value="dark" icon="dark_mode">Dark</dt-menu-item>
+  <dt-menu-item value="black" icon="brightness_1">Black</dt-menu-item>
+</dt-menu>
 
 <dt-menu id="palette-menu">
   <dt-menu-item value="slate" icon="circle">Slate</dt-menu-item>
@@ -39,6 +49,7 @@
 </dt-menu>
 
 <div class="layout" id="top">
+  <div class="rail-scrim" data-action="rail"></div>
   <aside class="rail">
     <dt-scroll-area style="height:100%">
       <nav id="toc">
@@ -84,7 +95,7 @@
       <div>
         <span class="dt-overline">Design system · Web &amp; Compose</span>
         <h1>Dither</h1>
-        <p class="lede">Material&nbsp;3's expressive shapes and springs, passed through an 8&times;8 Bayer matrix. Quiet slate surfaces, one accent, and a pixel layer where gradients used to be.</p>
+        <p class="lede">Material&nbsp;3's expressive shapes and springs, passed through an 8&times;8 Bayer matrix. Quiet surfaces, one accent, and a pixel layer where gradients used to be.</p>
         <div class="cta">
           <dt-button icon="arrow_downward" data-href="#web">Get started</dt-button>
           <dt-button variant="tonal" icon="widgets" data-href="#buttons">Components</dt-button>
@@ -94,12 +105,12 @@
       <div class="art">
         <dt-shape name="cookie12" outline="1.5" spin="30" size="250" style="color:var(--dt-hairline-strong)"></dt-shape>
         <dt-shape name="clover8" outline="1.5" spin="22" reverse size="214" style="color:color-mix(in srgb,var(--dt-accent) 40%,transparent)"></dt-shape>
-        <dt-illustration kind="disc" size="150"></dt-illustration>
+        <dt-illustration kind="stack" size="150"></dt-illustration>
       </div>
     </div>
   </div>
 
-  <p>Dither started as the interface of <a href="https://github.com/Ember2819/yt-listen">Listen</a>, an Android audio app, and is extracted here into a design system you can use anywhere. It keeps Material's structure (roles, a type scale, a shape library, motion physics, components) and gives it a voice of its own: flat and cool where Material is tonal, and <em>pixelated</em> where Material blurs. Every fade, placeholder, progress edge, reveal and illustration is quantized against the same 8&times;8 ordered-dither matrix, in whole cells snapped to device pixels, so the effects stay crisp on any screen.</p>
+  <p>Dither is a design system for apps and sites on Android and the web. It keeps Material's structure (roles, a type scale, a shape library, motion physics, components) and gives it a voice of its own: flat and cool where Material is tonal, and <em>pixelated</em> where Material blurs. Every fade, placeholder, progress edge, reveal and illustration is quantized against the same 8&times;8 ordered-dither matrix, in whole cells snapped to device pixels, so the effects stay crisp on any screen.</p>
   <p>It ships as one set of <a href="#tokens">design tokens</a> generating two libraries: <a href="#web">framework-free Web Components</a> and a <a href="#compose">Jetpack Compose module</a>.</p>
 
   <!-- ============================================================ PRINCIPLES -->
@@ -167,7 +178,7 @@
     <p>Round controls square off under the finger and spring back on release. Toggled ones hold a squarer corner, the way a pressed key stays down. Press these:</p>
     <div class="demo"><div class="stage center">
       <dt-icon-button icon="favorite" label="Favourite" variant="tonal" size="l"></dt-icon-button>
-      <dt-icon-button icon="shuffle" label="Shuffle" variant="tonal" size="l" toggle selected></dt-icon-button>
+      <dt-icon-button icon="grid_view" label="Grid" variant="tonal" size="l" toggle selected></dt-icon-button>
       <dt-button>Press and hold</dt-button>
       <dt-artwork shape="cookie9" style="width:72px;height:72px" src="art/cover-1.svg"></dt-artwork>
       <dt-artwork shape="clover4" style="width:72px;height:72px" src="art/cover-2.svg"></dt-artwork>
@@ -196,7 +207,7 @@
       <div>
         <h3 style="margin-top:0">The matrix</h3>
         <div class="bayer" id="bayer"></div>
-        <p class="dt-small" style="margin-top:10px">Hover a cell: everything at or below its threshold lights up.</p>
+        <p class="dt-small" style="margin-top:10px">Hover over or tap a cell: everything at or below its threshold lights up.</p>
       </div>
       <div>
         <h3 style="margin-top:0">Intensity</h3>
@@ -222,7 +233,7 @@
   <!-- ============================================================ DEPTH -->
   <section class="doc" id="depth">
     <header><span class="dt-overline">Foundations</span><h2>Depth &amp; interaction</h2>
-      <p>There is no elevation scale. Things that float (the nav, the mini player, menus, sheets) sit on <b>raised</b> with a <b>hairlineStrong</b> edge; things that cover (dialogs, sheets) dim the page with a scrim. Press feedback is a flat 8% tint of the content colour, 14% for keyboard focus. Every control answers to at least 48&times;48&nbsp;px, whatever it looks like.</p>
+      <p>There is no elevation scale. Things that float (the nav, docks, menus, sheets) sit on <b>raised</b> with a <b>hairlineStrong</b> edge; things that cover (dialogs, sheets) dim the page with a scrim. Press feedback is a flat 8% tint of the content colour, 14% for keyboard focus. Every control answers to at least 48&times;48&nbsp;px, whatever it looks like.</p>
     </header>
     <div class="grid c4">
       <div class="dt-card principle" style="background:var(--dt-bg);box-shadow:inset 0 0 0 1px var(--dt-hairline)"><h4>bg</h4><p>The window.</p></div>
@@ -238,15 +249,15 @@
       <p>The labelled button is a capsule. <b>Filled</b> is the one primary action in a view; <b>tonal</b> and <b>outlined</b> are secondary; <b>text</b> sits in headers and toolbars; <b>danger</b> is for destructive actions. Every button squares off under the finger and springs back. <code>loading</code> swaps the icon for the morphing loader.</p>
     </header>
     <div class="demo"><div class="stage">
-      <dt-button icon="download">Save offline</dt-button>
-      <dt-button variant="tonal" icon="playlist_add">Add to playlist</dt-button>
+      <dt-button icon="check">Save changes</dt-button>
+      <dt-button variant="tonal" icon="add">Add to project</dt-button>
       <dt-button variant="outlined">Cancel</dt-button>
       <dt-button variant="text">See all</dt-button>
       <dt-button variant="danger" icon="delete">Delete</dt-button>
     </div></div>
     <div class="demo"><div class="stage">
       <dt-button loading>Saving</dt-button>
-      <dt-button variant="tonal" loading>Finding audio</dt-button>
+      <dt-button variant="tonal" loading>Generating tokens</dt-button>
       <dt-button disabled>Disabled</dt-button>
       <dt-button compact icon="refresh">Compact</dt-button>
     </div></div>
@@ -261,15 +272,15 @@
 
   <section class="doc" id="icon-buttons">
     <header><span class="dt-overline">Components</span><h2>Icon buttons</h2>
-      <p>Round buttons in three sizes. <b>Filled</b> carries the primary action (play), <b>tonal</b> stays legible over artwork and texture, <b>outlined</b> is a ring, <b>standard</b> is just the glyph. A <code>toggle</code> fills with the accent wash and squares off while selected.</p>
+      <p>Round buttons in three sizes. <b>Filled</b> carries the primary action, <b>tonal</b> stays legible over artwork and texture, <b>outlined</b> is a ring, <b>standard</b> is just the glyph. A <code>toggle</code> fills with the accent wash and squares off while selected.</p>
     </header>
     <div class="demo"><div class="stage center">
-      <dt-icon-button icon="skip_previous" label="Previous" size="m"></dt-icon-button>
-      <dt-icon-button icon="play_arrow" label="Play" variant="filled" size="l"></dt-icon-button>
-      <dt-icon-button icon="skip_next" label="Next" size="m"></dt-icon-button>
+      <dt-icon-button icon="undo" label="Undo" size="m"></dt-icon-button>
+      <dt-icon-button icon="add" label="Create" variant="filled" size="l"></dt-icon-button>
+      <dt-icon-button icon="redo" label="Redo" size="m"></dt-icon-button>
       <dt-icon-button icon="arrow_back" label="Back" variant="tonal"></dt-icon-button>
       <dt-icon-button icon="more_vert" label="More" variant="outlined"></dt-icon-button>
-      <dt-icon-button icon="repeat" label="Repeat" variant="tonal" toggle></dt-icon-button>
+      <dt-icon-button icon="push_pin" label="Pin" variant="tonal" toggle></dt-icon-button>
       <dt-icon-button icon="favorite" label="Favourite" variant="tonal" toggle selected></dt-icon-button>
       <dt-icon-button icon="close" label="Close" size="s"></dt-icon-button>
     </div></div>
@@ -286,13 +297,13 @@
       <p>Filter chips are hairline capsules that fill with the accent when selected, springing a check in ahead of the label. The segmented button is a connected group: tight joins, round ends, and the selected segment springs fully round and takes a little more room.</p>
     </header>
     <div class="demo"><div class="stage">
-      <dt-chip selected>Downloaded</dt-chip>
-      <dt-chip>Favourites</dt-chip>
+      <dt-chip selected>Web</dt-chip>
+      <dt-chip>Compose</dt-chip>
       <dt-chip icon="schedule">Recent</dt-chip>
-      <dt-chip>Long listens</dt-chip>
+      <dt-chip>Archived</dt-chip>
     </div></div>
     <div class="demo"><div class="stage col">
-      <dt-segmented items="Songs, Videos, Channels" value="0" badges="0, 3, 0"></dt-segmented>
+      <dt-segmented items="Tokens, Components, Shapes" value="0" badges="0, 3, 0"></dt-segmented>
       <dt-segmented items="Day, Week, Month, Year" value="2"></dt-segmented>
     </div></div>
     <table class="api"><tr><th>Element</th><th>Attributes</th></tr>
@@ -306,8 +317,8 @@
       <p>The switch's thumb is small and hollow-looking when off; on, it grows into a filled disc with a check drawn in, and it swells while held. The checkbox is round, the selection mark used in multi-select lists.</p>
     </header>
     <div class="demo"><div class="stage">
-      <dt-switch label="Download over Wi-Fi only" checked></dt-switch>
-      <dt-switch label="Normalize volume"></dt-switch>
+      <dt-switch label="Sync over Wi-Fi only" checked></dt-switch>
+      <dt-switch label="Reduce motion"></dt-switch>
       <dt-switch label="Disabled" disabled></dt-switch>
       <dt-checkbox label="Select" checked></dt-checkbox>
       <dt-checkbox label="Select"></dt-checkbox>
@@ -319,8 +330,8 @@
       <p>A capsule. Focus lifts it one surface step and draws a 2&nbsp;px accent ring; a clear button appears once there's text. Enter fires <code>submit</code>.</p>
     </header>
     <div class="demo"><div class="stage col">
-      <dt-text-field icon="search" placeholder="Search videos and channels" enterkeyhint="search"></dt-text-field>
-      <dt-text-field placeholder="Playlist name" value="Late night"></dt-text-field>
+      <dt-text-field icon="search" placeholder="Search components and tokens" enterkeyhint="search"></dt-text-field>
+      <dt-text-field placeholder="Project name" value="Field notes"></dt-text-field>
     </div></div>
   </section>
 
@@ -345,42 +356,42 @@
 
   <section class="doc" id="slider">
     <header><span class="dt-overline">Components</span><h2>Slider</h2>
-      <p>A tall narrow thumb set in a gap in the track. With <code>wave</code> the played part ripples like a travelling string, calming flat while you scrub so the position is easy to read. The buffered stretch is a dithered half-tone between played and unplayed.</p>
+      <p>A tall narrow thumb set in a gap in the track. With <code>wave</code> the filled part ripples like a travelling string, calming flat while you drag so the position is easy to read. <code>buffered</code> marks a second value, such as what has loaded so far, as a dithered half-tone ahead of the thumb.</p>
     </header>
     <div class="demo"><div class="stage col">
-      <dt-slider value="0.36" buffered="0.7" wave label="Seek"></dt-slider>
-      <dt-slider value="0.6" label="Volume"></dt-slider>
+      <dt-slider value="0.36" buffered="0.7" wave label="Position"></dt-slider>
+      <dt-slider value="0.6" label="Opacity"></dt-slider>
       <dt-slider value="0.3" disabled label="Disabled"></dt-slider>
     </div></div>
   </section>
 
   <section class="doc" id="lists">
     <header><span class="dt-overline">Components</span><h2>Lists, headers &amp; artwork</h2>
-      <p>Rows pair media with a headline, supporting text and mono meta. The current item takes the accent and an equalizer of square cells. Artwork waits on a faint dither texture, then develops in Bayer order when it loads.</p>
+      <p>Rows pair media with a headline, supporting text and mono meta. The current item takes the accent, and <code>dt-equalizer</code> can mark it as live with moving columns of square cells. Artwork waits on a faint dither texture, then develops in Bayer order when it loads.</p>
     </header>
     <div class="demo"><div class="stage col flush" style="padding:8px 0">
-      <dt-section-header label="Recently played" count="12" action="See all"></dt-section-header>
-      <dt-list-item headline="Tidal Archive" supporting="Moss Choir" meta="4:12" interactive current>
+      <dt-section-header label="Recent files" count="12" action="See all"></dt-section-header>
+      <dt-list-item headline="Soft relief" supporting="Open now" meta="2.4 MB" interactive current>
         <dt-artwork slot="leading" shape="cookie9" src="art/cover-1.svg"></dt-artwork>
         <dt-equalizer slot="trailing" playing style="margin-right:14px"></dt-equalizer>
       </dt-list-item>
-      <dt-list-item headline="Signal Fires" supporting="Harbor Lights" meta="3:48" interactive>
+      <dt-list-item headline="Low sun" supporting="Edited yesterday" meta="1.8 MB" interactive>
         <dt-artwork slot="leading" src="art/cover-2.svg"></dt-artwork>
         <dt-icon-button slot="trailing" icon="more_vert" label="More options" size="s"></dt-icon-button>
       </dt-list-item>
-      <dt-list-item headline="Quiet Machines" supporting="Downloading 48%" meta="6:02" interactive>
+      <dt-list-item headline="Orbits" supporting="Uploading 48%" meta="3.1 MB" interactive>
         <dt-artwork slot="leading" src="art/cover-3.svg"></dt-artwork>
         <dt-progress value="0.48" style="height:3px;margin-top:3px;margin-right:8px"></dt-progress>
         <dt-icon-button slot="trailing" icon="more_vert" label="More options" size="s"></dt-icon-button>
       </dt-list-item>
-      <dt-list-item headline="Untitled upload" supporting="No artwork" meta="2:30" interactive selected>
-        <dt-artwork slot="leading"></dt-artwork>
+      <dt-list-item headline="Untitled" supporting="No preview" meta="12 KB" interactive selected>
+        <dt-artwork slot="leading" icon="draft"></dt-artwork>
         <dt-checkbox slot="trailing" checked label="Selected"></dt-checkbox>
       </dt-list-item>
-      <dt-section-header label="Channels"></dt-section-header>
-      <dt-list-item headline="Dune Radio" meta="128K SUBSCRIBERS" interactive>
-        <dt-artwork slot="leading" shape="circle" icon="person" src="art/cover-4.svg"></dt-artwork>
-        <dt-button slot="trailing" variant="tonal" compact>Follow</dt-button>
+      <dt-section-header label="Projects"></dt-section-header>
+      <dt-list-item headline="Dune study" meta="24 FILES" interactive>
+        <dt-artwork slot="leading" shape="circle" src="art/cover-4.svg"></dt-artwork>
+        <dt-button slot="trailing" variant="tonal" compact>Open</dt-button>
       </dt-list-item>
     </div></div>
   </section>
@@ -393,7 +404,7 @@
       <dt-nav value="0" style="width:100%">
         <dt-nav-item icon="home" label="Home"></dt-nav-item>
         <dt-nav-item icon="search" label="Search"></dt-nav-item>
-        <dt-nav-item icon="library_music" label="Library"></dt-nav-item>
+        <dt-nav-item icon="folder" label="Files"></dt-nav-item>
         <dt-nav-item icon="settings" label="Settings"></dt-nav-item>
       </dt-nav>
     </div></div>
@@ -408,22 +419,22 @@
       <dt-button variant="tonal" data-open="demo-sheet">Open sheet</dt-button>
       <dt-icon-button id="menu-anchor" icon="more_vert" label="Open menu" variant="outlined" data-menu="demo-menu"></dt-icon-button>
     </div></div>
-    <dt-dialog id="demo-dialog" headline="Remove 3 songs?">
-      They'll be deleted from this device. You can download them again later.
+    <dt-dialog id="demo-dialog" headline="Delete 3 files?">
+      They'll be removed from this project. You can't undo this.
       <dt-button slot="actions" variant="tonal" data-close>Cancel</dt-button>
-      <dt-button slot="actions" variant="danger" data-close>Remove</dt-button>
+      <dt-button slot="actions" variant="danger" data-close>Delete</dt-button>
     </dt-dialog>
-    <dt-sheet id="demo-sheet" label="Sleep timer">
-      <div style="padding:4px 20px 12px"><h3 class="dt-headline" style="margin:0 0 6px">Sleep timer</h3><p class="dt-small">Playback fades out and stops.</p></div>
-      <dt-list-item headline="15 minutes" interactive data-close></dt-list-item>
-      <dt-list-item headline="30 minutes" interactive data-close></dt-list-item>
-      <dt-list-item headline="End of track" interactive data-close></dt-list-item>
+    <dt-sheet id="demo-sheet" label="Export as">
+      <div style="padding:4px 20px 12px"><h3 class="dt-headline" style="margin:0 0 6px">Export as</h3><p class="dt-small">Choose a format for these tokens.</p></div>
+      <dt-list-item headline="CSS custom properties" interactive data-close></dt-list-item>
+      <dt-list-item headline="JavaScript module" interactive data-close></dt-list-item>
+      <dt-list-item headline="Kotlin for Compose" interactive data-close></dt-list-item>
     </dt-sheet>
     <dt-menu id="demo-menu">
-      <dt-menu-item icon="playlist_add">Add to playlist</dt-menu-item>
-      <dt-menu-item icon="queue_music" selected>Play next</dt-menu-item>
+      <dt-menu-item icon="edit">Rename</dt-menu-item>
+      <dt-menu-item icon="push_pin" selected>Pinned</dt-menu-item>
       <dt-menu-item icon="share">Share</dt-menu-item>
-      <dt-menu-item icon="delete" danger>Remove download</dt-menu-item>
+      <dt-menu-item icon="delete" danger>Delete</dt-menu-item>
     </dt-menu>
   </section>
 
@@ -432,12 +443,12 @@
       <p>A capsule on the highest surface, floating near the bottom. Swipe it sideways to be rid of it. One at a time: a new one replaces the last.</p>
     </header>
     <div class="demo"><div class="stage">
-      <dt-button variant="tonal" data-toast="Saved to library" data-toast-action="Undo">Show toast</dt-button>
+      <dt-button variant="tonal" data-toast="Changes saved" data-toast-action="Undo">Show toast</dt-button>
       <dt-button variant="outlined" data-toast="Couldn't reach the server. Check your connection and try again.">Long message</dt-button>
     </div></div>
     <div class="demo"><details open><summary>JavaScript</summary><pre data-lang="js">import { toast } from '@dither-design/web';
 
-toast('Saved to library', { action: 'Undo', onAction: () => undo() });</pre></details></div>
+toast('Changes saved', { action: 'Undo', onAction: () => undo() });</pre></details></div>
   </section>
 
   <section class="doc" id="empty">
@@ -445,34 +456,33 @@ toast('Saved to library', { action: 'Undo', onAction: () => undo() });</pre></de
       <p>A dithered illustration held in two outlined shapes turning opposite ways, a title, one line of explanation and at most one action.</p>
     </header>
     <div class="demo"><div class="stage center">
-      <dt-empty-state kind="search" headline="Find something to hear" body="Search YouTube, or paste a link from Spotify, SoundCloud or Pandora." action="Paste a link"></dt-empty-state>
+      <dt-empty-state kind="search" headline="No matches" body="Nothing here fits those filters. Try a shorter search, or clear them." action="Clear filters"></dt-empty-state>
     </div></div>
   </section>
 
   <section class="doc" id="effects">
     <header><span class="dt-overline">Components</span><h2>Dither effects</h2>
-      <p>The primitives behind the pixel layer, usable on their own: <b>dt-backdrop</b> blows a picture up into three palette tones and drifts it in whole cells; <b>dt-reveal</b> develops any content in Bayer order; <b>dt-scroll-area</b> and <b>dt-fade</b> dissolve edges; <b>dt-texture</b> is a flat dither of any role. Here they come together in a now-playing screen.</p>
+      <p>The primitives behind the pixel layer, usable on their own: <b>dt-backdrop</b> blows a picture up into three palette tones and drifts it in whole cells; <b>dt-reveal</b> develops any content in Bayer order; <b>dt-scroll-area</b> and <b>dt-fade</b> dissolve edges; <b>dt-texture</b> is a flat dither of any role. Here they come together in a gallery screen.</p>
     </header>
     <div class="demo"><div class="stage center" style="padding:32px 16px">
       <div class="phone">
-        <div class="now">
-          <dt-backdrop id="np-backdrop" src="art/cover-1.svg" drifting></dt-backdrop>
-          <div class="top"><dt-icon-button icon="expand_more" label="Close" variant="tonal"></dt-icon-button><span class="dt-overline">Now playing</span><dt-icon-button icon="more_vert" label="More" variant="tonal"></dt-icon-button></div>
-          <dt-reveal class="cover" id="np-reveal"><dt-artwork id="np-art" style="width:260px;height:260px;border-radius:28px" src="art/cover-1.svg"></dt-artwork></dt-reveal>
-          <div class="meta"><dt-reveal id="np-title"><h3>Tidal Archive</h3><p>Moss Choir</p></dt-reveal></div>
-          <dt-slider value="0.34" buffered="0.6" wave label="Seek"></dt-slider>
-          <div class="times"><span>1:24</span><span>4:12</span></div>
-          <div class="transport">
-            <dt-icon-button icon="shuffle" label="Shuffle" toggle></dt-icon-button>
-            <dt-icon-button icon="skip_previous" label="Previous" data-np="-1"></dt-icon-button>
-            <dt-icon-button icon="pause" label="Pause" variant="filled" size="l"></dt-icon-button>
-            <dt-icon-button icon="skip_next" label="Next" data-np="1"></dt-icon-button>
-            <dt-icon-button icon="repeat" label="Repeat" toggle></dt-icon-button>
+        <div class="gallery">
+          <dt-backdrop id="gal-backdrop" src="art/cover-1.svg" drifting></dt-backdrop>
+          <div class="top"><dt-icon-button icon="arrow_back" label="Back" variant="tonal"></dt-icon-button><span class="dt-overline">Gallery</span><dt-icon-button icon="more_vert" label="More" variant="tonal"></dt-icon-button></div>
+          <dt-reveal class="cover" id="gal-reveal"><dt-artwork id="gal-art" style="width:260px;height:260px;border-radius:28px" src="art/cover-1.svg"></dt-artwork></dt-reveal>
+          <div class="meta"><dt-reveal id="gal-title"><h3>Soft relief</h3><p>Moss palette</p></dt-reveal></div>
+          <dt-progress id="gal-progress" value="0.25"></dt-progress>
+          <div class="count"><span>Plate</span><span id="gal-count">1 / 4</span></div>
+          <div class="actions">
+            <dt-icon-button icon="favorite" label="Favourite" toggle></dt-icon-button>
+            <dt-icon-button icon="chevron_left" label="Previous" variant="tonal" data-step="-1"></dt-icon-button>
+            <dt-icon-button icon="chevron_right" label="Next" variant="filled" size="l" data-step="1"></dt-icon-button>
+            <dt-icon-button icon="push_pin" label="Pin" toggle></dt-icon-button>
           </div>
         </div>
       </div>
     </div></div>
-    <p class="dt-small">Skip to the next track: the artwork and title swap by dissolving in dither order, and the backdrop re-tints from the new artwork's hue.</p>
+    <p class="dt-small">Step to the next plate: the artwork and title swap by dissolving in dither order, and the backdrop re-tints from the new artwork's hue.</p>
   </section>
 
   <!-- ============================================================ PLATFORMS -->
@@ -490,7 +500,7 @@ toast('Saved to library', { action: 'Undo', onAction: () => undo() });</pre></de
 &lt;script type="module" src="node_modules/@dither-design/web/src/index.js"&gt;&lt;/script&gt;
 
 &lt;html data-palette="moss" data-mode="dark"&gt;   &lt;!-- or omit both: slate, following the system --&gt;
-  &lt;dt-button icon="download"&gt;Save offline&lt;/dt-button&gt;</pre></details></div>
+  &lt;dt-button icon="check"&gt;Save changes&lt;/dt-button&gt;</pre></details></div>
     <div class="demo"><details open><summary>Theme from JavaScript</summary><pre data-lang="js">import { setTheme } from '@dither-design/web';
 
 setTheme({ palette: 'dune', mode: 'black' });  // mode: system | light | soft | white | dark | black
@@ -499,7 +509,7 @@ setTheme({ dither: 0.5 });                      // 0..1, or false to switch the 
 
   <section class="doc" id="compose">
     <header><span class="dt-overline">Platforms</span><h2>Jetpack Compose</h2>
-      <p>The <code>:dither</code> Android library is where the system comes from: it is generalized from Listen's own UI code. <code>DitherTheme</code> provides the colours, type, intensity and reduced-motion state, and also configures <code>MaterialTheme</code> underneath so stock Material 3 components pick up the palette. The ripple is replaced everywhere by the flat state tint.</p>
+      <p>The <code>:dither</code> Android library has the same components, shapes, springs and pixel layer, as native composables. <code>DitherTheme</code> provides the colours, type, intensity and reduced-motion state, and also configures <code>MaterialTheme</code> underneath so stock Material 3 components pick up the palette. The ripple is replaced everywhere by the flat state tint.</p>
     </header>
     <div class="demo"><details open><summary>Gradle</summary><pre data-lang="kt">// settings.gradle.kts
 dependencyResolutionManagement { repositories { maven("https://jitpack.io") } }
@@ -509,10 +519,10 @@ dependencies { implementation("com.github.sifi11:dither-design:v0.1.0") }</pre><
     <div class="demo"><details open><summary>Kotlin</summary><pre data-lang="kt">DitherTheme(palette = DitherPalette.MOSS, mode = ThemeMode.SYSTEM, ditherIntensity = 1f) {
     OverlayScaffold {
         Column(Modifier.ditherScrollEdges(listState)) {
-            SectionHeader("Recently played", count = "12", actionLabel = "See all")
+            SectionHeader("Recent files", count = "12", actionLabel = "See all")
             DitherProgressBar({ progress })
-            PillButton("Save offline", onClick = save, icon = Icons.Rounded.Download)
-            EmptyState(Illustration.Search, "Find something to hear", "Search, or paste a link.")
+            PillButton("Save changes", onClick = save, icon = Icons.Rounded.Check)
+            EmptyState(Illustration.Search, "No matches", "Try a shorter search.")
         }
     }
 }</pre></details></div>
