@@ -18,7 +18,7 @@
 
 ![Dither docs, dark](docs/images/hero-dark.png)
 
-Dither is the visual language of [Listen](https://github.com/Ember2819/yt-listen), extracted into a design system you can use anywhere. Like Material 3 it has colour roles, a type scale, a shape library, motion physics and a component set. Unlike Material it is **flat** (no shadows, no gradients, no ripples) and **pixelated**: wherever another system would blur or fade, Dither dithers.
+Dither is a design system for apps and sites on the web and Android. Like Material 3 it has colour roles, a type scale, a shape library, motion physics and a component set. Unlike Material it is **flat** (no shadows, no gradients, no ripples) and **pixelated**: wherever another system would blur or fade, Dither dithers.
 
 ## The ideas
 
@@ -32,7 +32,7 @@ Dither is the visual language of [Listen](https://github.com/Ember2819/yt-listen
 
 <table>
 <tr>
-<td><img src="docs/images/now-playing-dark.png" alt="Now playing screen: dithered backdrop, wave seek bar"></td>
+<td><img src="docs/images/gallery-dark.png" alt="Gallery screen: dithered backdrop, artwork, progress"></td>
 <td><img src="docs/images/pixel-layer-light.png" alt="The Bayer matrix, densities, dithered illustrations"></td>
 </tr>
 </table>
@@ -61,9 +61,9 @@ compose/catalog/            a catalog app showing the Compose components
 <script type="module" src="web/src/index.js"></script>
 
 <html data-palette="moss" data-mode="dark">   <!-- omit both for Slate, following the system -->
-  <dt-button icon="download">Save offline</dt-button>
+  <dt-button icon="check">Save changes</dt-button>
   <dt-progress value="0.6"></dt-progress>
-  <dt-empty-state kind="search" headline="Find something to hear" action="Paste a link"></dt-empty-state>
+  <dt-empty-state kind="search" headline="No matches" action="Clear filters"></dt-empty-state>
 ```
 
 Install with `npm install github:sifi11/dither-design`, or copy `web/src/`: it is plain ES modules.
@@ -71,7 +71,7 @@ Install with `npm install github:sifi11/dither-design`, or copy `web/src/`: it i
 ```js
 import { setTheme, toast } from '@dither-design/web';
 setTheme({ palette: 'dune', mode: 'black', dither: 0.5 });   // dither: 0..1 or false
-toast('Saved to library', { action: 'Undo', onAction: undo });
+toast('Changes saved', { action: 'Undo', onAction: undo });
 ```
 
 `mode` is `system`, `light`, `soft`, `white`, `dark` or `black`. Palette and mode can be scoped to any element (`<div data-palette="plum" data-mode="light">`), and `data-dither="off"` turns the pixel layer off beneath an element.
@@ -93,9 +93,9 @@ implementation("com.github.sifi11:dither-design:v0.1.0")
 DitherTheme(palette = DitherPalette.MOSS, mode = ThemeMode.SYSTEM, ditherIntensity = 1f) {
     OverlayScaffold {
         LazyColumn(Modifier.ditherScrollEdges(listState), listState) {
-            item { SectionHeader("Recently played", count = "12", actionLabel = "See all") }
-            item { ListRow("Tidal Archive", supporting = "Moss Choir", meta = "4:12", current = true, onClick = {}) }
-            item { PillButton("Save offline", onClick = save, icon = Icons.Rounded.Add) }
+            item { SectionHeader("Recent files", count = "12", actionLabel = "See all") }
+            item { ListRow("Soft relief", supporting = "Open now", meta = "2.4 MB", current = true, onClick = {}) }
+            item { PillButton("Save changes", onClick = save, icon = Icons.Rounded.Check) }
         }
     }
 }
@@ -103,7 +103,7 @@ DitherTheme(palette = DitherPalette.MOSS, mode = ThemeMode.SYSTEM, ditherIntensi
 
 `DitherTheme` also configures `MaterialTheme` from the same colours, type and shapes, so stock Material 3 components fit in, and it replaces the ripple everywhere with Dither's flat state tint. `Dither.colors`, `Dither.type` and `Motion.springy()` read the theme.
 
-Components: `PillButton`, `CircleIconButton`, `CircleToggle`, `DitherChip`, `SegmentedTabs`, `DitherSwitch`, `SelectionBox`, `DitherTextField`, `SeekBar`, `DitherProgressBar`, `LoadingIndicator`, `SkeletonRows`, `SectionHeader`, `ScreenHeader`, `ListRow`, `Artwork`, `Equalizer`, `PlayPauseIcon`, `AddButton`, `FloatingNav`, `DitherSheet`, `DitherDialog`, `PopupMenu`, `ToastHost`, `EmptyState`. Pixel layer: `DitherBackdrop` (AGSL on API 33+, with an optional audio visualizer fed through `VisualizerLevels`), `DitherIllustration`, `DitherSwap`, `Modifier.ditherReveal`, `Modifier.ditherScrollEdges`, `Modifier.ditherTexture`, `Modifier.ditherSkeleton`, `DitherFade`. Shapes: `Shapes.*`, `PolygonShape`, `MorphShape`, `rememberMorphShape`.
+Components: `PillButton`, `CircleIconButton`, `CircleToggle`, `DitherChip`, `SegmentedTabs`, `DitherSwitch`, `SelectionBox`, `DitherTextField`, `SeekBar`, `DitherProgressBar`, `LoadingIndicator`, `SkeletonRows`, `SectionHeader`, `ScreenHeader`, `ListRow`, `Artwork`, `Equalizer`, `PlayPauseIcon`, `AddButton`, `FloatingNav`, `DitherSheet`, `DitherDialog`, `PopupMenu`, `ToastHost`, `EmptyState`. Pixel layer: `DitherBackdrop` (AGSL on API 33+, with an optional visualizer driven by live levels through `VisualizerLevels`), `DitherIllustration`, `DitherSwap`, `Modifier.ditherReveal`, `Modifier.ditherScrollEdges`, `Modifier.ditherTexture`, `Modifier.ditherSkeleton`, `DitherFade`. Shapes: `Shapes.*`, `PolygonShape`, `MorphShape`, `rememberMorphShape`.
 
 Build the catalog app with `cd compose && ./gradlew :catalog:installDebug` (JDK 17, Android SDK).
 
@@ -119,7 +119,7 @@ npm run dev            # docs at http://localhost:4173/site/
 
 ## Credits
 
-Derived from [Listen](https://github.com/Ember2819/yt-listen) by Ember2819 (MIT). Geist and Geist Mono are by Vercel (SIL OFL 1.1). See [NOTICE.md](NOTICE.md).
+Geist and Geist Mono are by Vercel (SIL OFL 1.1). See [NOTICE.md](NOTICE.md).
 
 ## License
 

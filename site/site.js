@@ -8,24 +8,25 @@ const dedent = (s) => {
 };
 const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+// Each highlighter is one pass over the source, so it never matches the markup it has just added.
+const tok = (kind, s) => `<span class="tok-${kind}">${escapeHtml(s)}</span>`;
+
 function highlightHtml(src) {
-  return escapeHtml(src)
-    .replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="tok-com">$1</span>')
-    .replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="tok-tag">$2</span>')
-    .replace(/ ([\w-]+)(=)(&quot;|")(.*?)\3/g, ' <span class="tok-attr">$1</span>$2<span class="tok-str">"$4"</span>')
-    .replace(/ ([\w-]+)(?=[ &>\n])/g, (m, a) => (/^(class|style)$/.test(a) ? m : ` <span class="tok-attr">${a}</span>`));
+  return src.replace(/(<!--[\s\S]*?-->)|(<\/?)([\w-]+)((?:"[^"]*"|[^">])*)|[^<]+|</g, (m, comment, open, tag, attrs) => {
+    if (comment) return tok('com', comment);
+    if (!tag) return escapeHtml(m);
+    return escapeHtml(open) + tok('tag', tag) + attrs.replace(/([\w-]+)(?:=("[^"]*"))?/g, (_, name, value) => tok('attr', name) + (value ? `=${tok('str', value)}` : ''));
+  });
 }
 
 function highlightCode(src) {
-  return escapeHtml(src)
-    .replace(/(\/\/.*|#.*)$/gm, '<span class="tok-com">$1</span>')
-    .replace(/('[^'\n]*'|"[^"\n]*")/g, '<span class="tok-str">$1</span>');
+  return src.replace(/('[^'\n]*'|"[^"\n]*")|(\/\/.*|# .*)|[^'"/#]+|./g, (m, string, comment) => (string ? tok('str', string) : comment ? tok('com', comment) : escapeHtml(m)));
 }
 
 // 1. Code under every live demo, from its markup as written.
 for (const stage of document.querySelectorAll('.demo > .stage')) {
   if (stage.closest('.demo').hasAttribute('data-nocode')) continue;
-  const code = dedent(stage.innerHTML.replace(/ data-(open|menu|close|toast|toast-action|np)(="[^"]*")?/g, '').replace(/ id="[^"]*"/g, ''));
+  const code = dedent(stage.innerHTML.replace(/ data-(open|menu|close|toast|toast-action|step)(="[^"]*")?/g, '').replace(/ id="[^"]*"/g, '').replace(/=""/g, ''));
   const details = document.createElement('details');
   details.innerHTML = `<summary>HTML</summary><pre></pre>`;
   details.querySelector('pre').innerHTML = highlightHtml(code);
@@ -55,7 +56,8 @@ function apply() {
   ditherBtn.selected = state.dither > 0;
   ditherSwitch.checked = state.dither > 0;
   intensity.value = state.dither;
-  document.querySelectorAll('#palette-menu dt-menu-item').forEach((i) => i.toggleAttribute('selected', i.getAttribute('value') === state.palette));
+  for (const key of ['palette', 'mode'])
+    document.querySelectorAll(`#${key}-menu dt-menu-item`).forEach((i) => i.toggleAttribute('selected', i.getAttribute('value') === state[key]));
   document.querySelectorAll('.palette').forEach((p) => p.classList.toggle('current', p.dataset.name === state.palette));
 }
 modeCtl.addEventListener('change', (e) => ((state.mode = MODES[e.detail.value]), apply()));
@@ -65,9 +67,11 @@ intensity.addEventListener('change', (e) => {
   state.dither = Math.round(e.detail.value * 100) / 100;
   apply();
 });
-const paletteMenu = document.getElementById('palette-menu');
-document.getElementById('palette-btn').addEventListener('click', (e) => paletteMenu.openAt(e.currentTarget));
-paletteMenu.addEventListener('select', (e) => ((state.palette = e.detail.value), apply()));
+for (const key of ['palette', 'mode']) {
+  const menu = document.getElementById(`${key}-menu`);
+  document.getElementById(`${key}-btn`).addEventListener('click', (e) => menu.openAt(e.currentTarget));
+  menu.addEventListener('select', (e) => ((state[key] = e.detail.value), apply()));
+}
 
 // 3. Generic wiring for demos.
 document.addEventListener('click', (e) => {
@@ -83,7 +87,22 @@ document.addEventListener('click', (e) => {
   if (t.dataset.toast) toast(t.dataset.toast, t.dataset.toastAction ? { action: t.dataset.toastAction, onAction: () => toast('Undone') } : {});
   if (t.dataset.action === 'rail') document.body.classList.toggle('rail-open');
 });
-document.querySelectorAll('.rail a').forEach((a) => a.addEventListener('click', () => document.body.classList.remove('rail-open')));
+const closeRail = () => document.body.classList.remove('rail-open');
+document.querySelectorAll('.rail a').forEach((a) => a.addEventListener('click', closeRail));
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !document.body.classList.contains('rail-open')) return;
+  closeRail();
+  document.getElementById('rail-btn').focus();
+});
+matchMedia('(min-width: 861px)').addEventListener('change', closeRail);
+
+// Phones lay the API tables out as blocks, which drops their table semantics in some browsers; keep them.
+for (const t of document.querySelectorAll('.api')) {
+  t.setAttribute('role', 'table');
+  t.querySelectorAll('tr').forEach((r) => r.setAttribute('role', 'row'));
+  t.querySelectorAll('th').forEach((c) => c.setAttribute('role', 'columnheader'));
+  t.querySelectorAll('td').forEach((c) => c.setAttribute('role', 'cell'));
+}
 
 // 4. Colour: palette cards and role swatches.
 const STRIP = ['bg', 'surface', 'raised', 'high', 'hairlineStrong', 'accentWash', 'accent'];
@@ -120,9 +139,9 @@ function paintRoles() {
 
 // 5. Type scale.
 const TYPES = [
-  ['display', 'Listen offline'], ['headline', 'Recently played'], ['title', 'Up next'], ['body', 'Save videos as audio and listen anywhere.'],
-  ['body-strong', 'Tidal Archive'], ['small', 'Moss Choir · 4:12'], ['button', 'Save offline'], ['overline', 'Section label'],
-  ['mono', '1:24 / 4:12'], ['mono-small', '128K SUBSCRIBERS'], ['mono-large', '12:48'],
+  ['display', 'Ordered dither'], ['headline', 'Expressive shapes'], ['title', 'Colour roles'], ['body', 'Every fade is thresholded against one matrix.'],
+  ['body-strong', 'Spring motion'], ['small', 'Six palettes · five modes'], ['button', 'Save changes'], ['overline', 'Section label'],
+  ['mono', '32 / 64'], ['mono-small', '8×8 MATRIX'], ['mono-large', '12:48'],
 ];
 document.getElementById('typescale').innerHTML = TYPES.map(([n, s]) => {
   const spec = getComputedStyle(document.documentElement).getPropertyValue(`--dt-type-${n}`).replace(/ var\(--dt-font-(\w+)\)/, ' $1');
@@ -172,19 +191,21 @@ const illus = document.getElementById('illus');
 illus.innerHTML = ['disc', 'search', 'wave', 'signal', 'stack', 'download', 'inbox'].map((k) => `<div data-kind="${k}"><dt-illustration kind="${k}" size="110"></dt-illustration><span>${k}</span></div>`).join('');
 illus.addEventListener('click', (e) => e.target.closest('[data-kind]')?.querySelector('dt-illustration').develop());
 
-// 10. Now playing.
-const TRACKS = [
-  ['Tidal Archive', 'Moss Choir', 'art/cover-1.svg'], ['Signal Fires', 'Harbor Lights', 'art/cover-2.svg'],
-  ['Quiet Machines', 'Graphite Hours', 'art/cover-3.svg'], ['Dune Radio', 'Plum Assembly', 'art/cover-4.svg'],
+// 10. Gallery.
+const PLATES = [
+  ['Soft relief', 'Moss palette', 'art/cover-1.svg'], ['Low sun', 'Harbor palette', 'art/cover-2.svg'],
+  ['Orbits', 'Graphite palette', 'art/cover-3.svg'], ['Dune study', 'Dune palette', 'art/cover-4.svg'],
 ];
-let track = 0;
-document.querySelectorAll('[data-np]').forEach((b) =>
+let plate = 0;
+document.querySelectorAll('[data-step]').forEach((b) =>
   b.addEventListener('click', () => {
-    track = (track + +b.dataset.np + TRACKS.length) % TRACKS.length;
-    const [title, artist, art] = TRACKS[track];
-    document.getElementById('np-reveal').swap(() => document.getElementById('np-art').setAttribute('src', art));
-    document.getElementById('np-title').swap(() => (document.querySelector('#np-title').innerHTML = `<h3>${title}</h3><p>${artist}</p>`));
-    document.getElementById('np-backdrop').setAttribute('src', art);
+    plate = (plate + +b.dataset.step + PLATES.length) % PLATES.length;
+    const [title, note, art] = PLATES[plate];
+    document.getElementById('gal-reveal').swap(() => document.getElementById('gal-art').setAttribute('src', art));
+    document.getElementById('gal-title').swap(() => (document.getElementById('gal-title').innerHTML = `<h3>${title}</h3><p>${note}</p>`));
+    document.getElementById('gal-backdrop').setAttribute('src', art);
+    document.getElementById('gal-progress').value = (plate + 1) / PLATES.length;
+    document.getElementById('gal-count').textContent = `${plate + 1} / ${PLATES.length}`;
   }),
 );
 
