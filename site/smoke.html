@@ -48,7 +48,12 @@
     document.querySelector('dt-chip').shadowRoot.querySelector('button').click();
     lib.toast('Saved', { action: 'Undo' });
     for (const palette of ['slate', 'graphite', 'moss', 'dune', 'plum', 'harbor'])
-      for (const mode of ['light', 'dark', 'black']) lib.setTheme({ palette, mode });
+      for (const mode of ['light', 'dark', 'black', 'white', 'soft']) {
+        lib.setTheme({ palette, mode });
+        // The stylesheet and the JS tokens must agree on every role.
+        for (const [role, hex] of Object.entries(lib.tokens.palettes[palette][mode]))
+          if (lib.color(document.documentElement, role).toUpperCase() !== hex.toUpperCase()) problems.push(`${palette} ${mode}: ${role} is not ${hex}`);
+      }
     lib.setTheme({ dither: false });
     lib.setTheme({ dither: 1 });
     for (const name of lib.shapes.SHAPE_NAMES) {

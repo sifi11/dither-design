@@ -21,7 +21,7 @@
   <a class="brand" href="#top"><dt-shape name="cookie9" size="22" spin="20"></dt-shape>Dither <span class="ver">v0.1</span></a>
   <span class="spacer"></span>
   <div class="controls">
-    <dt-segmented class="wide" id="mode" items="System, Light, Dark, Black" value="0"></dt-segmented>
+    <dt-segmented class="wide" id="mode" items="System, Light, Soft, White, Dark, Black" value="0"></dt-segmented>
     <dt-icon-button id="palette-btn" icon="palette" label="Palette"></dt-icon-button>
     <dt-icon-button id="dither-btn" icon="grain" label="Dithering" toggle selected></dt-icon-button>
     <dt-icon-button icon="code" label="Source on GitHub" data-href="https://github.com/sifi11/dither-design"></dt-icon-button>
@@ -116,7 +116,7 @@
   <!-- ============================================================ COLOR -->
   <section class="doc" id="color">
     <header><span class="dt-overline">Foundations</span><h2>Color</h2>
-      <p>Six palettes share the same fourteen roles. Each has a light and a dark variant and a third, <b>black</b>, for OLED screens: every surface steps down one level onto true black. Pick one for the whole page, or scope one to any element with <code>data-palette</code> and <code>data-mode</code>.</p>
+      <p>Six palettes share the same fourteen roles. Each has a light and a dark variant, and three more modes derive from those: <b>soft</b>, a dimmed light for low glare; <b>white</b>, light on pure white; and <b>black</b>, for OLED screens, where every surface steps down one level onto true black. Pick one for the whole page, or scope one to any element with <code>data-palette</code> and <code>data-mode</code>.</p>
     </header>
     <div class="palettes" id="palettes"></div>
     <h3>Roles</h3>
@@ -125,6 +125,8 @@
     <h3>Modes</h3>
     <div class="modes">
       <div class="mode" data-palette="slate" data-mode="light"><b class="dt-body-strong">Light</b><div class="stack"><i style="background:var(--dt-bg);box-shadow:inset 0 0 0 1px var(--dt-hairline)"></i><i style="background:var(--dt-surface)"></i><i style="background:var(--dt-raised)"></i><i style="background:var(--dt-high)"></i><i style="background:var(--dt-accent)"></i></div></div>
+      <div class="mode" data-palette="slate" data-mode="soft"><b class="dt-body-strong">Soft</b><div class="stack"><i style="background:var(--dt-bg);box-shadow:inset 0 0 0 1px var(--dt-hairline)"></i><i style="background:var(--dt-surface)"></i><i style="background:var(--dt-raised)"></i><i style="background:var(--dt-high)"></i><i style="background:var(--dt-accent)"></i></div></div>
+      <div class="mode" data-palette="slate" data-mode="white"><b class="dt-body-strong">White</b><div class="stack"><i style="background:var(--dt-bg);box-shadow:inset 0 0 0 1px var(--dt-hairline)"></i><i style="background:var(--dt-surface)"></i><i style="background:var(--dt-raised)"></i><i style="background:var(--dt-high)"></i><i style="background:var(--dt-accent)"></i></div></div>
       <div class="mode" data-palette="slate" data-mode="dark"><b class="dt-body-strong">Dark</b><div class="stack"><i style="background:var(--dt-bg);box-shadow:inset 0 0 0 1px var(--dt-hairline)"></i><i style="background:var(--dt-surface)"></i><i style="background:var(--dt-raised)"></i><i style="background:var(--dt-high)"></i><i style="background:var(--dt-accent)"></i></div></div>
       <div class="mode" data-palette="slate" data-mode="black"><b class="dt-body-strong">Black</b><div class="stack"><i style="background:var(--dt-bg);box-shadow:inset 0 0 0 1px var(--dt-hairline)"></i><i style="background:var(--dt-surface)"></i><i style="background:var(--dt-raised)"></i><i style="background:var(--dt-high)"></i><i style="background:var(--dt-accent)"></i></div></div>
       <div class="mode"><b class="dt-body-strong">System</b><p class="dt-small" style="margin-top:12px">Omit <code>data-mode</code> and the page follows <code>prefers-color-scheme</code>.</p></div>
@@ -491,7 +493,7 @@ toast('Saved to library', { action: 'Undo', onAction: () => undo() });</pre></de
   &lt;dt-button icon="download"&gt;Save offline&lt;/dt-button&gt;</pre></details></div>
     <div class="demo"><details open><summary>Theme from JavaScript</summary><pre data-lang="js">import { setTheme } from '@dither-design/web';
 
-setTheme({ palette: 'dune', mode: 'black' });  // mode: system | light | dark | black
+setTheme({ palette: 'dune', mode: 'black' });  // mode: system | light | soft | white | dark | black
 setTheme({ dither: 0.5 });                      // 0..1, or false to switch the pixel layer off</pre></details></div>
   </section>
 
