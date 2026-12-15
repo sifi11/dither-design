@@ -119,7 +119,7 @@ npm run dev            # docs at http://localhost:4173/site/
 
 ## Credits
 
-Derived from [Listen](https://github.com/Ember2819/yt-listen) by Ember2819 (MIT). Geist and Geist Mono are by Vercel (SIL OFL 1.1). See [NOTICE.md](NOTICE.md).
+Geist and Geist Mono are by Vercel (SIL OFL 1.1). See [NOTICE.md](NOTICE.md).
 
 ## License
 
