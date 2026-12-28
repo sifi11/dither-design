@@ -67,6 +67,10 @@ intensity.addEventListener('change', (e) => {
   state.dither = Math.round(e.detail.value * 100) / 100;
   apply();
 });
+const title = (s) => s[0].toUpperCase() + s.slice(1);
+document.getElementById('palette-menu').innerHTML = Object.entries(tokens.paletteGroups)
+  .map(([group, names]) => `<div class="menu-group dt-overline">${title(group)}</div>` + names.map((n) => `<dt-menu-item value="${n}" icon="circle">${title(n)}</dt-menu-item>`).join(''))
+  .join('');
 for (const key of ['palette', 'mode']) {
   const menu = document.getElementById(`${key}-menu`);
   document.getElementById(`${key}-btn`).addEventListener('click', (e) => menu.openAt(e.currentTarget));
@@ -107,15 +111,19 @@ for (const t of document.querySelectorAll('.api')) {
 // 4. Colour: palette cards and role swatches.
 const STRIP = ['bg', 'surface', 'raised', 'high', 'hairlineStrong', 'accentWash', 'accent'];
 const kebab = (s) => s.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
-const paletteGrid = document.getElementById('palettes');
-for (const name of Object.keys(tokens.palettes)) {
+const paletteGrids = document.getElementById('palettes');
+for (const [group, names] of Object.entries(tokens.paletteGroups)) {
+  paletteGrids.insertAdjacentHTML('beforeend', `<h3>${title(group)}</h3><div class="palettes" data-group="${group}"></div>`);
+  for (const name of names) paletteGrids.lastElementChild.append(paletteCard(name));
+}
+function paletteCard(name) {
   const b = document.createElement('button');
   b.className = 'palette';
   b.dataset.name = name;
   b.dataset.palette = name;
-  b.innerHTML = `<div class="strip">${STRIP.map((r) => `<i style="background:var(--dt-${kebab(r)})"></i>`).join('')}</div><div class="meta"><span>${name[0].toUpperCase() + name.slice(1)}</span><span class="dt-mono-small dt-tertiary" data-hex></span></div>`;
+  b.innerHTML = `<div class="strip">${STRIP.map((r) => `<i style="background:var(--dt-${kebab(r)})"></i>`).join('')}</div><div class="meta"><span>${title(name)}</span><span class="dt-mono-small dt-tertiary" data-hex></span></div>`;
   b.addEventListener('click', () => ((state.palette = name), apply()));
-  paletteGrid.append(b);
+  return b;
 }
 const ROLE_NOTES = {
   bg: 'Window', surface: 'Sheets, fields', raised: 'Cards, menus, nav', high: 'Toasts, tracks', hairline: 'Dividers', hairlineStrong: 'Outlines',
@@ -140,7 +148,7 @@ function paintRoles() {
 // 5. Type scale.
 const TYPES = [
   ['display', 'Ordered dither'], ['headline', 'Expressive shapes'], ['title', 'Colour roles'], ['body', 'Every fade is thresholded against one matrix.'],
-  ['body-strong', 'Spring motion'], ['small', 'Six palettes · five modes'], ['button', 'Save changes'], ['overline', 'Section label'],
+  ['body-strong', 'Spring motion'], ['small', 'Fifteen palettes · five modes'], ['button', 'Save changes'], ['overline', 'Section label'],
   ['mono', '32 / 64'], ['mono-small', '8×8 MATRIX'], ['mono-large', '12:48'],
 ];
 document.getElementById('typescale').innerHTML = TYPES.map(([n, s]) => {

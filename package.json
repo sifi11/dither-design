@@ -1,7 +1,7 @@
 {
   "name": "dither-design",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Dither: a pixel-expressive design system. Tokens, Web Components and Jetpack Compose.",
   "type": "module",
   "workspaces": ["web"],

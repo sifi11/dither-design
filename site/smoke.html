@@ -47,7 +47,7 @@
     document.querySelector('dt-nav').value = 0;
     document.querySelector('dt-chip').shadowRoot.querySelector('button').click();
     lib.toast('Saved', { action: 'Undo' });
-    for (const palette of ['slate', 'graphite', 'moss', 'dune', 'plum', 'harbor'])
+    for (const palette of Object.keys(lib.tokens.palettes))
       for (const mode of ['light', 'dark', 'black', 'white', 'soft']) {
         lib.setTheme({ palette, mode });
         // The stylesheet and the JS tokens must agree on every role.

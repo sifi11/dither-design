@@ -77,6 +77,7 @@ import design.dither.theme.Dither
 import design.dither.theme.DitherPalette
 import design.dither.theme.DitherTheme
 import design.dither.theme.ThemeMode
+import design.dither.theme.isBright
 import design.dither.theme.label
 
 class CatalogActivity : ComponentActivity() {
@@ -135,9 +136,10 @@ fun Catalog() {
                     }
                 }
                 item { SectionHeader("Theme") }
-                item {
+                for (bright in listOf(false, true)) item {
+                    Text(if (bright) "BRIGHT" else "QUIET", Modifier.padding(horizontal = 20.dp, vertical = 8.dp), color = Dither.colors.textTertiary, style = Dither.type.overline)
                     Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        DitherPalette.entries.forEach { p -> DitherChip(p.label, palette == p, { palette = p }) }
+                        DitherPalette.entries.filter { it.isBright == bright }.forEach { p -> DitherChip(p.label, palette == p, { palette = p }) }
                     }
                 }
                 item { SegmentedTabs(Modes.map { it.first }, mode, { mode = it }) }

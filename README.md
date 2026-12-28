@@ -24,7 +24,7 @@ Dither is a design system for apps and sites on the web and Android. Like Materi
 
 | | |
 |---|---|
-| **Flat and quiet** | Six palettes (Slate, Graphite, Moss, Dune, Plum, Harbor) × five modes: light, soft (low glare), white, dark and true black. Depth is one surface step plus a 1px hairline. One desaturated accent per view. |
+| **Flat and quiet** | Fifteen palettes × five modes: light, soft (low glare), white, dark and true black. Depth is one surface step plus a 1px hairline. One accent per view: desaturated in the six quiet palettes (Slate, Graphite, Moss, Dune, Plum, Harbor), vivid or pastel in the nine bright ones (Rose, Cobalt, Citrus, Blossom, Bubblegum, Peach, Lilac, Mint, Butter). |
 | **The pixel layer** | Every fade, skeleton, progress edge, reveal, backdrop and illustration is thresholded against the same 8×8 Bayer matrix, drawn in whole cells snapped to device pixels so it stays crisp. One intensity setting scales it all; at 0 each effect falls back to a flat equivalent. |
 | **Expressive shapes** | Cookies, clovers, bursts and soft polygons normalized to the unit square, so any two can morph into each other. Round controls square off under the finger; the loader morphs through the set. |
 | **Spring motion** | Six named springs (snappy, gentle, sheet, bouncy, springy, press). The web build samples them into CSS `linear()` easings, so both platforms move the same. Reduced motion stills everything. |
@@ -74,6 +74,8 @@ setTheme({ palette: 'dune', mode: 'black', dither: 0.5 });   // dither: 0..1 or 
 toast('Changes saved', { action: 'Undo', onAction: undo });
 ```
 
+`tokens.paletteGroups` lists the `quiet` and `bright` palettes for building a picker; in Compose, use `DitherPalette.isBright`.
+
 `mode` is `system`, `light`, `soft`, `white`, `dark` or `black`. Palette and mode can be scoped to any element (`<div data-palette="plum" data-mode="light">`), and `data-dither="off"` turns the pixel layer off beneath an element.
 
 **Elements:** `dt-button` · `dt-icon-button` · `dt-chip` · `dt-segmented` · `dt-switch` · `dt-checkbox` · `dt-text-field` · `dt-progress` · `dt-skeleton` · `dt-loading` · `dt-slider` · `dt-section-header` · `dt-list-item` · `dt-artwork` · `dt-equalizer` · `dt-nav` · `dt-dialog` · `dt-sheet` · `dt-menu` · `toast()` · `dt-empty-state` · `dt-illustration` · `dt-backdrop` · `dt-reveal` · `dt-scroll-area` · `dt-fade` · `dt-texture` · `dt-shape`
@@ -86,7 +88,7 @@ Every element, attribute and event is documented with live demos on the [docs si
 // settings.gradle.kts
 dependencyResolutionManagement { repositories { maven("https://jitpack.io") } }
 // build.gradle.kts
-implementation("com.github.sifi11:dither-design:v0.1.0")
+implementation("com.github.sifi11:dither-design:v0.2.0")
 ```
 
 ```kotlin
