@@ -4,7 +4,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 
 /**
- * The fourteen colour roles. Cool, flat, quiet: depth comes from one-step surface changes and 1px
+ * The fourteen colour roles. Flat: depth comes from one-step surface changes and 1px
  * hairlines, never from shadows or gradients. The built-in palettes are generated from
  * tokens/dither.tokens.json; build your own by constructing one of these.
  */
@@ -24,7 +24,7 @@ data class DitherColors(
     val text: Color,
     val textSecondary: Color,
     val textTertiary: Color,
-    /** The single accent: a desaturated tone. One filled accent element per view. */
+    /** The single accent: desaturated in the quiet palettes, vivid or pastel in the bright ones. One filled accent element per view. */
     val accent: Color,
     val onAccent: Color,
     /** Accent at a whisper, for selected rows, chips and counts. */

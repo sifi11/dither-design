@@ -45,7 +45,7 @@ publishing {
         register<MavenPublication>("release") {
             groupId = "com.github.sifi11"
             artifactId = "dither-design"
-            version = providers.gradleProperty("VERSION").getOrElse("0.1.0")
+            version = providers.gradleProperty("VERSION").getOrElse("0.2.0")
             afterEvaluate { from(components["release"]) }
         }
     }

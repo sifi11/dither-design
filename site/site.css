@@ -90,6 +90,7 @@ section.doc h3 { font: var(--dt-type-title); letter-spacing: var(--dt-type-title
 .dos p { font: var(--dt-type-small); margin: 0; }
 
 /* Colour */
+.menu-group { padding: 12px 14px 6px; }
 .palettes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .palette { border-radius: var(--dt-radius-l); overflow: hidden; background: var(--dt-bg); box-shadow: inset 0 0 0 1px var(--dt-hairline-strong); cursor: pointer; text-align: left; padding: 0; border: 0; color: var(--dt-text); font: inherit; }
 .palette .strip { display: grid; grid-template-columns: repeat(7, 1fr); height: 56px; }

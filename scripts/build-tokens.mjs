@@ -15,6 +15,8 @@ const kebab = (s) => s.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase());
 const pascal = (s) => s[0].toUpperCase() + s.slice(1);
 const roles = Object.keys(tokens.color.roles);
 const palettes = tokens.color.palettes;
+const GROUPS = ['quiet', 'bright'];
+for (const [p, { group }] of Object.entries(palettes)) if (!GROUPS.includes(group)) throw new Error(`palette ${p}: group must be one of ${GROUPS.join(', ')}`);
 
 /** The dark variant with true black underneath: every surface steps down one level. */
 function blackened(dark) {
@@ -138,6 +140,7 @@ function buildJs() {
   );
   const data = {
     palettes: Object.fromEntries(Object.entries(palettes).map(([p, v]) => [p, modesOf(v)])),
+    paletteGroups: Object.fromEntries(GROUPS.map((g) => [g, Object.keys(palettes).filter((p) => palettes[p].group === g)])),
     radius: tokens.radius,
     springs,
     durations: tokens.motion.durations,
@@ -169,6 +172,14 @@ function buildKotlinPalettes() {
   out.push('fun DitherPalette.variant(dark: Boolean): DitherColors = when (this) {');
   for (const p of Object.keys(palettes)) out.push(`    DitherPalette.${p.toUpperCase()} -> if (dark) Dark${pascal(p)} else Light${pascal(p)}`);
   out.push('}', '');
+  out.push('/** Whether the accent is vivid or pastel rather than desaturated. Palette pickers can group by it. */');
+  out.push('val DitherPalette.isBright: Boolean');
+  out.push('    get() = when (this) {');
+  for (const bright of [false, true]) {
+    const names = Object.keys(palettes).filter((p) => (palettes[p].group === 'bright') === bright);
+    out.push(`        ${names.map((p) => `DitherPalette.${p.toUpperCase()}`).join(', ')} -> ${bright}`);
+  }
+  out.push('    }', '');
   out.push(`/** Dims whatever a modal covers. The same in every theme. */`);
   out.push(`val ScrimColor: Color = ${ktColor(tokens.color.scrim.color)}`);
   out.push(`const val SCRIM_ALPHA: Float = ${tokens.color.scrim.alpha}f`, '');
